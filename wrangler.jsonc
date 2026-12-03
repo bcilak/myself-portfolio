@@ -2,10 +2,15 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "bariscilak-dev",
   "compatibility_date": "2026-11-29",
-  // Worker kodu yok: yalnızca dist/ içindeki statik dosyalar sunulur.
+  // Yalnızca /api/* istekleri Worker kodunu çalıştırır; sayfalar dist/ içinden statik sunulur.
+  "main": "./worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"],
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page"
-  }
+  },
+  // İletişim formu talepleri bu bağlantıyla gönderilir. Alıcı adres CONTACT_TO gizli değişkenindedir.
+  "send_email": [{ "name": "EMAIL" }]
 }

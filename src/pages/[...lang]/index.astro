@@ -2,7 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Pattern from "../../components/Pattern.astro";
 import { projects } from "../../data/projects";
-import { href, locales, section, stack, text, whatsappHref } from "../../data/site";
+import { href, locales, person, section, stack, text, whatsappHref } from "../../data/site";
 
 export function getStaticPaths() {
   return locales.map((locale) => ({
@@ -74,12 +74,81 @@ const t = text[locale];
   </section>
 
   <section class="wrap" id="contact">
-    <div class="highlight">
+    <div class="highlight contact">
       <div>
         <h2 class="h1">{t.contactTitle}</h2>
         <p>{t.contactBody}</p>
+        <p class="contact-links">
+          <a class="btn accent" href={whatsappHref(locale)} target="_blank" rel="noopener">{t.whatsappCta}</a>
+          <span>
+            {t.orEmail} <a href={`mailto:${person.email}`}>{person.email}</a>
+          </span>
+        </p>
       </div>
-      <a class="btn accent" href={whatsappHref(locale)} target="_blank" rel="noopener">{t.cta}</a>
+      <form class="contact-form" method="post" action="/api/contact" data-sending={t.form.sending} data-ok={t.form.ok} data-failed={t.form.failed}>
+        <input type="hidden" name="lang" value={locale} />
+        <input type="hidden" name="t" value="" />
+        <div class="hp" aria-hidden="true">
+          <label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+        </div>
+        <label class="field">
+          <span>{t.form.name}</span>
+          <input type="text" name="name" required minlength="2" maxlength="100" autocomplete="name" />
+        </label>
+        <label class="field">
+          <span>{t.form.email}</span>
+          <input type="email" name="email" required maxlength="200" autocomplete="email" />
+        </label>
+        <label class="field">
+          <span>{t.form.message}</span>
+          <textarea name="message" required minlength="10" maxlength="5000" rows="5"></textarea>
+        </label>
+        <p class="form-note">{t.form.note}</p>
+        <button class="btn accent" type="submit">{t.form.submit}</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </form>
     </div>
   </section>
 </Base>
+
+<script>
+  // Formu sayfadan ayrılmadan gönderir; sonucu formun altında gösterir.
+  const form = document.querySelector<HTMLFormElement>(".contact-form");
+  if (form) {
+    const started = form.querySelector<HTMLInputElement>('input[name="t"]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const status = form.querySelector<HTMLElement>(".form-status")!;
+    const label = button.textContent;
+    started.value = String(Date.now());
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? "";
+      status.textContent = "";
+      status.dataset.state = "";
+      let ok = false;
+      let message = form.dataset.failed ?? "";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        const data = (await response.json()) as { ok: boolean; message: string };
+        ok = data.ok;
+        message = data.message || message;
+      } catch {
+        // Ağ hatası: varsayılan hata mesajı gösterilir.
+      }
+      status.textContent = ok ? (form.dataset.ok ?? message) : message;
+      status.dataset.state = ok ? "ok" : "error";
+      button.disabled = false;
+      button.textContent = label;
+      if (ok) {
+        form.reset();
+        started.value = String(Date.now());
+      }
+    });
+  }
+</script>

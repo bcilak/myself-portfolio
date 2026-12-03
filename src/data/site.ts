@@ -3,8 +3,8 @@ export const locales: Locale[] = ["tr", "en"];
 
 export const person = {
   name: "Barış Çilak",
-  /** Doldurulunca altbilgide herkese açık görünür. */
-  email: "",
+  /** Sitede herkese açık görünür (iletişim bölümü ve altbilgi). */
+  email: "info@bariscilak.dev",
   /** "Projeni anlat" düğmeleri bu numaraya WhatsApp mesajı açar. Ülke koduyla, yalnızca rakam. */
   whatsapp: "905350537426",
   github: "https://github.com/bcilak",
@@ -62,6 +62,18 @@ export const text = {
     ],
     contactTitle: "Aklınızda bir proje mi var?",
     contactBody: "Ne yapmak istediğinizi birkaç cümleyle yazın. Neyin mümkün olduğunu birlikte konuşalım.",
+    whatsappCta: "WhatsApp’tan yaz",
+    orEmail: "ya da e-posta:",
+    form: {
+      name: "Adınız",
+      email: "E-posta adresiniz",
+      message: "Projenizi kısaca anlatın",
+      submit: "Talebi gönder",
+      sending: "Gönderiliyor…",
+      ok: "Teşekkürler, talebiniz ulaştı. En kısa sürede dönüş yapacağım.",
+      failed: "Talep şu an gönderilemedi. Lütfen WhatsApp’tan ya da info@bariscilak.dev adresinden ulaşın.",
+      note: "Bilgileriniz yalnızca talebinize yanıt verebilmem için bana e-postayla iletilir, sitede saklanmaz.",
+    },
     problem: "Problem",
     solution: "Çözüm",
     architecture: "Mimari",
@@ -98,6 +110,18 @@ export const text = {
     ],
     contactTitle: "Have a project in mind?",
     contactBody: "Write a few sentences about what you want to do. Let’s talk through what is possible.",
+    whatsappCta: "Message on WhatsApp",
+    orEmail: "or email:",
+    form: {
+      name: "Your name",
+      email: "Your email",
+      message: "Tell me briefly about your project",
+      submit: "Send request",
+      sending: "Sending…",
+      ok: "Thanks, your request has arrived. I’ll get back to you soon.",
+      failed: "The request could not be sent right now. Please reach me on WhatsApp or at info@bariscilak.dev.",
+      note: "Your details are only emailed to me so I can reply to your request. They are not stored on this site.",
+    },
     problem: "Problem",
     solution: "Solution",
     architecture: "Architecture",

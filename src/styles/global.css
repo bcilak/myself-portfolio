@@ -432,6 +432,104 @@ main > .wrap {
   color: var(--prussian-100);
 }
 
+/* İletişim formu */
+.contact {
+  display: grid;
+  align-items: start;
+}
+
+.highlight .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4) var(--space-6);
+  margin-top: var(--space-8);
+}
+
+.contact-links a:not(.btn) {
+  color: var(--white);
+  font-weight: 600;
+  text-underline-offset: 4px;
+}
+
+.contact-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.field {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px var(--space-4);
+  border: 1px solid var(--prussian-700);
+  border-radius: var(--radius-md);
+  background: var(--white);
+  color: var(--prussian);
+  font: 400 16px/24px var(--font-sans);
+}
+
+.field textarea {
+  min-height: 132px;
+  resize: vertical;
+}
+
+.field input:focus-visible,
+.field textarea:focus-visible,
+.contact-form button:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 2px;
+}
+
+.highlight .form-note,
+.highlight .form-status {
+  margin-top: 0;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.contact-form button {
+  justify-self: start;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.contact-form button:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.highlight .form-status:empty {
+  display: none;
+}
+
+.highlight .form-status[data-state="ok"] {
+  color: var(--white);
+  font-weight: 600;
+}
+
+.highlight .form-status[data-state="error"] {
+  color: var(--orange);
+  font-weight: 600;
+}
+
+/* Botlar için gizli alan: ekranda ve ekran okuyucuda görünmez. */
+.hp {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 /* Proje sayfası */
 .project {
   max-width: 944px;
@@ -565,5 +663,10 @@ main > .wrap {
 
   .split {
     grid-template-columns: 1fr 2fr;
+  }
+
+  .contact {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-12);
   }
 }
