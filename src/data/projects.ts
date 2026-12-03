@@ -12,7 +12,6 @@ interface ProjectText {
 
 export interface Project extends Record<Locale, ProjectText> {
   slug: string;
-  year: number;
   technologies: string[];
 }
 
@@ -20,7 +19,6 @@ export interface Project extends Record<Locale, ProjectText> {
 export const projects: Project[] = [
   {
     slug: "ai-assistant-platform",
-    year: 2026,
     technologies: ["Python", "FastAPI", "LangChain", "ChromaDB", "Celery", "Redis", "Next.js", "WhatsApp Business API"],
     tr: {
       title: "Akıllı Yapay Zeka Asistanları",
@@ -31,7 +29,7 @@ export const projects: Project[] = [
       solution:
         "Her işletmenin kendi asistanını kurabildiği bir platform geliştirdim. Asistan yüklenen belgelerden, taranan web sayfalarından ve bağlı e-ticaret mağazasından öğreniyor. Web sitesine eklenen sohbet penceresinden, WhatsApp’tan ve Instagram’dan gelen mesajlara bu bilgiyle yanıt veriyor. Bütün konuşmalar tek bir gelen kutusunda toplanıyor.",
       architecture:
-        "FastAPI arka ucu, LangChain ile kurulmuş bir RAG (getirme destekli üretim) hattı çalıştırıyor. Belgeler ve web sayfaları parçalara bölünüp ChromaDB’de vektör olarak saklanıyor. Arama, anlamsal benzerlik ile anahtar kelime (BM25) sonuçlarını birleştiriyor. Dil modeli olarak OpenAI, Google Gemini ya da Anthropic Claude seçilebiliyor. Site tarama ve eğitim işleri Celery ve Redis ile arka planda yürüyor. WooCommerce, Shopify, Ticimax ve IdeaSoft bağlantıları asistanın güncel ürün bilgisine ulaşmasını sağlıyor. Yönetim paneli Next.js ile yazıldı.",
+        "FastAPI arka ucu, LangChain ile kurulmuş bir RAG (getirme destekli üretim) hattı çalıştırıyor. Belgeler ve web sayfaları parçalara bölünüp ChromaDB’de vektör olarak saklanıyor. Arama, anlamsal benzerlik ile anahtar kelime (BM25) sonuçlarını birleştiriyor. Dil modeli olarak OpenAI, Google Gemini ya da Anthropic Claude seçilebiliyor. Site tarama ve eğitim işleri Celery ve Redis ile arka planda yürüyor. Yaygın e-ticaret altyapılarıyla kurulan bağlantılar asistanın güncel ürün bilgisine ulaşmasını sağlıyor. Yönetim paneli Next.js ile yazıldı.",
       challenges:
         "Her işletmenin verisini ayrı tutmak ve asistanın yalnızca o işletmenin bilgisiyle yanıt vermesini sağlamak gerekiyordu. Kanalların mesaj biçimleri ve kuralları farklı olduğu için hepsini tek bir konuşma yapısına oturtmak da ayrı bir işti.",
       lessons:
@@ -46,7 +44,7 @@ export const projects: Project[] = [
       solution:
         "I built a platform where each business can set up its own assistant. The assistant learns from uploaded documents, crawled web pages and the connected online store. It uses that knowledge to answer messages from a chat window on the website, WhatsApp and Instagram. All conversations land in a single inbox.",
       architecture:
-        "A FastAPI backend runs a RAG (retrieval-augmented generation) pipeline built with LangChain. Documents and web pages are split into chunks and stored as vectors in ChromaDB. Search combines semantic similarity with keyword (BM25) results. The language model can be OpenAI, Google Gemini or Anthropic Claude. Crawling and training jobs run in the background with Celery and Redis. WooCommerce, Shopify, Ticimax and IdeaSoft connections give the assistant current product information. The admin panel is built with Next.js.",
+        "A FastAPI backend runs a RAG (retrieval-augmented generation) pipeline built with LangChain. Documents and web pages are split into chunks and stored as vectors in ChromaDB. Search combines semantic similarity with keyword (BM25) results. The language model can be OpenAI, Google Gemini or Anthropic Claude. Crawling and training jobs run in the background with Celery and Redis. Connections to popular e-commerce platforms give the assistant current product information. The admin panel is built with Next.js.",
       challenges:
         "Each business’s data had to stay separate, and the assistant had to answer only from that business’s knowledge. Every channel has its own message format and rules, so fitting them into one conversation model was a job of its own.",
       lessons:
@@ -54,8 +52,143 @@ export const projects: Project[] = [
     },
   },
   {
+    slug: "production-inventory-system",
+    technologies: ["Python", "Flask", "PostgreSQL", "SQLAlchemy", "Pandas", "Google Gemini", "Docker", "Nginx"],
+    tr: {
+      title: "Üretim ve Stok Yönetim Sistemi",
+      summary:
+        "Bir üretim firması için stoğu, depoları, üretim hatlarını ve satın almayı QR kodla takip eden yönetim sistemi.",
+      problem:
+        "Üretimde stok giriş ve çıkışları, depo yerleri, sayımlar ve üretim tüketimi tek yerden görülmeliydi. Hangi malzemenin nerede ve ne kadar olduğu net olmadığında satın alma kritik stoğu geç fark ediyor, sayım farkları da elle düzeltiliyor.",
+      solution:
+        "Ürün, depo ve üretim hattı yönetimini tek sistemde topladım. Her ürünün bir QR kodu var: giriş, çıkış, depo transferi ve sayım QR okutarak yapılıyor. Sayım farkları analiz edilip stoğa otomatik işleniyor. Satın alma birimi için ayrı bir uygulama yazdım. Bu uygulama kritik stokları ana sistemden API ile alıyor ve tedarikçi siparişlerini yönetiyor, satın alma personeli stok sistemine erişmiyor. Raporlardaki yapay zeka asistanına stok verisi hakkında doğal dilde soru sorulabiliyor.",
+      architecture:
+        "Flask uygulaması SQLAlchemy ile PostgreSQL üzerinde çalışıyor. Şema değişiklikleri Flask-Migrate ile yönetiliyor. API Swagger ile belgelendi ve satın alma uygulaması bu API üzerinden bağlanıyor. Raporlar Excel’e aktarılabiliyor. Yapay zeka asistanı Google Gemini kullanıyor. Sistem Docker ve Nginx ile sunucuya kurulacak şekilde paketlendi.",
+      challenges:
+        "Depo, raf ve üretim hattı arasındaki her hareketin stok miktarını doğru güncellemesi gerekiyordu. Satın almayı ayrı bir uygulamada tutmak, iki sistem arasında güvenli ve sınırlı bir API sözleşmesi kurmayı gerektirdi.",
+      lessons:
+        "Sahadaki kullanıcı için en hızlı arayüz form doldurmak değil, QR okutmak. Yetkileri ayrı uygulamalarla bölmek, tek uygulamada karmaşık rol kuralları kurmaktan daha güvenli.",
+    },
+    en: {
+      title: "Production and Inventory System",
+      summary:
+        "A management system for a manufacturer that tracks stock, warehouses, production lines and purchasing with QR codes.",
+      problem:
+        "Stock movements, warehouse locations, counts and production consumption needed to be visible in one place. When it is unclear what material is where and in what quantity, purchasing notices critical stock late and count differences are fixed by hand.",
+      solution:
+        "I brought product, warehouse and production line management into one system. Every product has a QR code: receipts, issues, warehouse transfers and counts are done by scanning it. Count differences are analyzed and applied to stock automatically. I wrote a separate app for the purchasing team. It pulls critical stock from the main system over an API and manages supplier orders, and purchasing staff never access the stock system. An AI assistant in the reports section answers natural-language questions about stock data.",
+      architecture:
+        "A Flask application runs on PostgreSQL through SQLAlchemy. Schema changes are managed with Flask-Migrate. The API is documented with Swagger, and the purchasing app connects through it. Reports can be exported to Excel. The AI assistant uses Google Gemini. The system is packaged with Docker and Nginx for server deployment.",
+      challenges:
+        "Every movement between warehouses, shelves and production lines had to update stock quantities correctly. Keeping purchasing in a separate app required a secure, limited API contract between the two systems.",
+      lessons:
+        "For people on the shop floor, scanning a QR code is faster than any form. Splitting permissions across separate apps is safer than building complex role rules into one.",
+    },
+  },
+  {
+    slug: "sales-approval-system",
+    technologies: ["React", "TypeScript", "Node.js", "Express", "SQLite", "Zod", "WebAuthn", "Docker"],
+    tr: {
+      title: "Satış ve Sipariş Onay Sistemi",
+      summary:
+        "Satış taslağından yönetici onayına, çek-senet takibinden sevkiyata kadar satış sürecini tek yerde yöneten sistem.",
+      problem:
+        "Satış, yönetim, muhasebe ve sevkiyat ekipleri aynı siparişin farklı aşamalarıyla ilgileniyor. Kimin neyi onayladığı, ödemenin nasıl planlandığı ve neyin sevk edildiği tek yerden görülemediğinde hata ve gecikme kaçınılmaz oluyor.",
+      solution:
+        "Satışçı müşteriyi ve ürünleri seçip KDV, döviz ve vade planıyla bir sipariş taslağı hazırlıyor ve yöneticiye onaya gönderiyor. Yönetici onaylıyor, reddediyor ya da düzeltme istiyor. Kimse kendi talebini onaylayamıyor. Onaylanan siparişten çek-senet planı ve parçalı sevkiyat oluşuyor. Muhasebe tahsilatı, sevkiyat ekibi teslimatı aynı kayıt üzerinden işliyor.",
+      architecture:
+        "React ve TypeScript arayüzü Node.js/Express API ile konuşuyor. Veriler Node.js’in yerleşik SQLite desteğiyle saklanıyor ve bütünlüğü doğrulanarak yedekleniyor. Yetki kontrolü sunucu tarafında, rol ve ekran izinleriyle yapılıyor. Her karar değiştirilemez bir denetim kaydına yazılıyor. Girişte geçiş anahtarı (WebAuthn) desteği var. Muhasebe ve ERP yazılımlarına e-Belge göndermek için bir adaptör kuyruğu hazırlandı.",
+      challenges:
+        "Onaylanmış bir siparişin değişmesi gerektiğinde asıl kaydı bozmadan ayrı bir revizyon talebi açmak gerekiyordu. Çek ve senetlerin portföy, banka, ciro ve protesto gibi her durumu ayrı bir hareket olarak modellendi.",
+      lessons:
+        "Onay akışlarında asıl iş kuralı yazmak değil, istisnaları baştan tanımlamak. Testleri canlı veriden tamamen ayrı, geçici veritabanlarıyla çalıştırmak hem hızlı hem güvenli geliştirme sağladı.",
+    },
+    en: {
+      title: "Sales and Order Approval System",
+      summary:
+        "A system that runs the whole sales process in one place, from draft orders and manager approval to cheque tracking and shipping.",
+      problem:
+        "Sales, management, accounting and shipping teams each deal with a different stage of the same order. When nobody can see in one place who approved what, how payment is planned and what has shipped, errors and delays are inevitable.",
+      solution:
+        "A salesperson picks the customer and products, prepares a draft order with VAT, currency and payment terms, and sends it to a manager. The manager approves, rejects or asks for changes. Nobody can approve their own request. An approved order generates a cheque and promissory note plan and partial shipments. Accounting records collections and the shipping team records deliveries on the same record.",
+      architecture:
+        "A React and TypeScript interface talks to a Node.js/Express API. Data is stored with Node.js’s built-in SQLite support and backed up with integrity checks. Permissions are enforced on the server through roles and screen-level access. Every decision is written to an immutable audit log. Sign-in supports passkeys (WebAuthn). An adapter queue is in place for sending e-documents to accounting and ERP software.",
+      challenges:
+        "When an approved order had to change, a separate revision request was needed so the original record stayed intact. Every state of a cheque or promissory note, such as portfolio, bank, endorsement and protest, was modeled as its own movement.",
+      lessons:
+        "In approval workflows, the real work is not writing the rule but defining the exceptions up front. Running tests on temporary databases, fully separate from live data, made development both fast and safe.",
+    },
+  },
+  {
+    slug: "mobile-app-ai-platform",
+    technologies: ["Next.js", "TypeScript", "PostgreSQL", "pgvector", "Drizzle ORM", "Vercel AI SDK", "Kotlin", "Swift"],
+    tr: {
+      title: "Mobil Uygulama ve Yapay Zeka Asistanı Platformu",
+      summary:
+        "Bir mobil uygulamanın tanıtım sitesini, yönetim panelini ve yapay zeka asistanını tek uygulamada birleştiren platform.",
+      problem:
+        "Mobil uygulamanın içeriği düzenlenebilen bir tanıtım sitesine, yasal metinlere, kullanıcı sorularını yanıtlayan bir asistana ve bunları yöneten bir panele ihtiyacı vardı. Sağlıkla ilgili kişisel bilgiler işlendiği için KVKK uyumu baştan düşünülmeliydi.",
+      solution:
+        "Tek bir Next.js uygulaması üç işi yapıyor: tanıtım sitesi, yönetim paneli ve mobil uygulamada ya da web sitelerinde açılan yapay zeka asistanı. Panelden içerik düzenleniyor, asistan eğitiliyor, konuşmalar ve geri bildirimler izleniyor. Asistanın sürümleri yayınlanıp gerektiğinde geri alınabiliyor. Mobil uygulamanın sunucusu asistanla panelde üretilen bir anahtarla güvenli biçimde konuşuyor.",
+      architecture:
+        "Next.js uygulaması PostgreSQL’i Drizzle ORM ile kullanıyor. Asistanın bilgi tabanı pgvector ile aranıyor. Vercel AI SDK sayesinde OpenAI, Google ve Anthropic modelleri arasında geçiş yapılabiliyor. Yüklenen PDF ve Word belgeleri metne çevrilip eğitime katılıyor, fotoğraflar S3 uyumlu depolamada tutuluyor. Mobil uygulamalar için Kotlin ve Swift ile bir WebView SDK’sı yazıldı. Uygulama Docker ile paketleniyor.",
+      challenges:
+        "Kullanıcının sağlıkla ilgili hassasiyetleri, ayrı ve sürümlenmiş bir açık rıza olmadan modele gönderilmemeliydi. Rıza metni panelden değiştirilebildiği için hangi sürümün onaylandığı da kaydedilmeliydi.",
+      lessons:
+        "Kişisel veriyle çalışan yapay zeka özelliklerinde gizlilik kuralları sonradan eklenemiyor, veri akışına baştan yerleştirilmeli. Sahte model ve sahte servislerle uçtan uca test, gerçek API anahtarı olmadan güvenle geliştirmeyi mümkün kıldı.",
+    },
+    en: {
+      title: "Mobile App and AI Assistant Platform",
+      summary:
+        "A platform that combines a mobile app’s website, admin panel and AI assistant in a single application.",
+      problem:
+        "The mobile app needed a website with editable content, legal pages, an assistant that answers user questions and a panel to manage all of it. Because health-related personal data is involved, privacy compliance (KVKK, Turkey’s data protection law) had to be designed in from the start.",
+      solution:
+        "A single Next.js application does three jobs: the website, the admin panel and an AI assistant that opens inside the mobile app or on other websites. From the panel, staff edit content, train the assistant and review conversations and feedback. Assistant versions can be published and rolled back. The mobile app’s backend talks to the assistant securely with a key generated in the panel.",
+      architecture:
+        "The Next.js application uses PostgreSQL through Drizzle ORM. The assistant’s knowledge base is searched with pgvector. The Vercel AI SDK allows switching between OpenAI, Google and Anthropic models. Uploaded PDF and Word documents are converted to text for training, and photos are kept in S3-compatible storage. A WebView SDK was written in Kotlin and Swift for the mobile apps. The application is packaged with Docker.",
+      challenges:
+        "A user’s health sensitivities must never reach the model without separate, versioned explicit consent. Since the consent text can be edited in the panel, the system also had to record which version was accepted.",
+      lessons:
+        "In AI features that handle personal data, privacy rules cannot be bolted on later. They have to be built into the data flow from the start. End-to-end tests against a mock model and mock services made it possible to develop safely without real API keys.",
+    },
+  },
+  {
+    slug: "visitor-management-system",
+    technologies: ["React", "Node.js", "Express", "PostgreSQL", "Vite", "Tailwind CSS"],
+    tr: {
+      title: "Ziyaretçi Yönetim Sistemi",
+      summary:
+        "Bir üretim tesisi için tablet kiosktan kayıt alan, dijital imza toplayan ve KVKK araçları içeren ziyaretçi yönetim sistemi.",
+      problem:
+        "Tesise gelen ziyaretçilerin kaydı, imzası ve kişisel verilerinin KVKK’ya uygun saklanması elle yürütüldüğünde hem zaman alıyor hem de denetlenmesi zorlaşıyor.",
+      solution:
+        "Ziyaretçi girişte tablet kioska bilgilerini yazıyor, gideceği alanı seçiyor ve dijital olarak imzalıyor. Görevli kimlik kontrolünü yapıyor. Yönetim tarafında günlük, haftalık ve aylık raporlar ile yoğun saatleri ve ortalama ziyaret süresini gösteren bir analiz paneli var. KVKK ekranından bir kişinin kayıtları bulunup anonimleştirilebiliyor ya da silinebiliyor. Süresi dolan kayıtlar saklama politikasına göre otomatik temizleniyor. Arayüz Türkçe ve İngilizce.",
+      architecture:
+        "React ön yüzü Vite ile derleniyor, Node.js/Express API PostgreSQL’e bağlanıyor. PIN doğrulaması sunucu tarafında yapılıyor ve oturum HttpOnly çerezle tutuluyor. Yönetici girişinde isteğe bağlı iki adımlı doğrulama (TOTP) var. Girişler, ayar değişiklikleri ve KVKK işlemleri IP adresiyle birlikte denetim kaydına yazılıyor. Raporlar Excel uyumlu CSV ve PDF olarak alınabiliyor.",
+      challenges:
+        "Kiosk herkese açık bir cihazda çalıştığı için personel ve yönetici yetkilerini cihazdan bağımsız olarak sunucu tarafında ayırmak gerekiyordu. Türkçe karakterlerin Excel’de bozulmaması için CSV dışa aktarımı UTF-16LE ile yapıldı.",
+      lessons:
+        "KVKK uyumu bir belge olarak değil, ürünün bir özelliği olarak tasarlandığında çok daha kolay yönetiliyor. Sahadaki cihazlarda sade bir akış, özellik sayısından daha önemli.",
+    },
+    en: {
+      title: "Visitor Management System",
+      summary:
+        "A visitor management system for a production facility with tablet kiosk check-in, digital signatures and data protection tools.",
+      problem:
+        "Recording visitors, collecting their signatures and storing their personal data in line with KVKK (Turkey’s data protection law) takes time and is hard to audit when done by hand.",
+      solution:
+        "On arrival, visitors enter their details on a tablet kiosk, choose the area they are visiting and sign digitally. Staff check their ID. Managers get daily, weekly and monthly reports and an analytics panel showing peak hours and average visit length. From the data protection screen, a person’s records can be found and anonymized or deleted. Expired records are cleaned up automatically under a retention policy. The interface is in Turkish and English.",
+      architecture:
+        "The React frontend is built with Vite, and a Node.js/Express API connects to PostgreSQL. PIN checks happen on the server, and sessions use HttpOnly cookies. Admin sign-in supports optional two-factor authentication (TOTP). Sign-ins, settings changes and data protection actions are written to an audit log with IP addresses. Reports can be exported as Excel-compatible CSV and PDF.",
+      challenges:
+        "Because the kiosk runs on a shared device, staff and admin permissions had to be separated on the server, independent of the device. CSV exports use UTF-16LE so Turkish characters display correctly in Excel.",
+      lessons:
+        "Data protection is much easier to manage when it is designed as a product feature rather than a document. On shared devices in the field, a simple flow matters more than the number of features.",
+    },
+  },
+  {
     slug: "cbs-spatial-decision-support-system",
-    year: 2026,
     technologies: ["Next.js", "React", "TypeScript", "MongoDB", "Leaflet", "GeoJSON", "Tailwind CSS"],
     tr: {
       title: "CBS Konumsal Karar Destek Sistemi",
@@ -89,43 +222,41 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: "whatsapp-ai-chatbot",
-    year: 2024,
-    technologies: ["Python", "FastAPI", "OpenAI API", "WhatsApp Business API", "PostgreSQL", "Redis", "Docker"],
+    slug: "accessible-education-modules",
+    technologies: ["Eleventy", "Nunjucks", "Markdown", "Node.js", "Playwright", "axe-core"],
     tr: {
-      title: "WhatsApp Yapay Zeka Botu",
+      title: "Erişilebilir Dijital Eğitim Modülleri",
       summary:
-        "Sık sorulan soruları yanıtlayan, randevu planlayan ve zor soruları insana aktaran WhatsApp botu.",
+        "Engelli yetişkinler için QR ve NFC ile açılan, kolay okunur metin, işaret dili ve sesli anlatım içeren Gelibolu barış eğitimi modülleri.",
       problem:
-        "Müşteri destek ekibi tekrarlayan sorularla boğuşuyordu. Yanıt süreleri uzuyor, memnuniyet düşüyordu.",
+        "Bir üniversite ile belediye kent konseyinin ortak yürüttüğü barış eğitimi projesinin içeriği, farklı engel gruplarındaki yetişkinlerin erişebileceği biçimde sunulmalıydı. Altı modül, iki dil, kolay okunur sürümler, işaret dili videoları, seslendirmeler ve basılı materyaller tek bir kaynaktan, onay süreciyle birlikte üretilmeliydi.",
       solution:
-        "Özel bilgi tabanı ve konuşma belleği olan, OpenAI GPT-4 kullanan bir sohbet botu geliştirdim. Bot rutin soruları üstleniyor, karmaşık olanları temsilciye aktarıyor.",
+        "Tüm içeriği tek kaynaktan üreten bir sistem kurdum. Altı modül Türkçe ve İngilizce olarak, kolay okunur sürümleri, Türk İşaret Dili videoları, altyazıları ve sesli anlatımlarıyla yayımlanıyor. Fiziksel istasyonlardaki QR ve NFC etiketleri ilgili modülü açıyor. Aynı veriden büyük punto PDF’ler, Braille ve eğitimci yayınları üretiliyor. Medya yükleme ve onay için bir yönetim paneli var. Onaylanmamış her sayfada taslak uyarısı görünüyor.",
       architecture:
-        "FastAPI, WhatsApp Business API’den gelen webhook mesajlarını karşılıyor. Her mesaj sırayla niyet sınıflandırması, bilgi tabanı araması, GPT-4 yanıtı ve teslim adımlarından geçiyor. Redis konuşma bağlamını önbellekte tutuyor, PostgreSQL konuşma geçmişini ve kullanıcı profillerini saklıyor.",
+        "Site Eleventy ile Markdown ve Nunjucks şablonlarından üretiliyor. Modül bilgileri tek bir veri dosyasında duruyor; web sayfaları, QR kodları ve basılı çıktılar buradan besleniyor. Denetim betikleri kelime sınırlarını, kolay okunur metinlerdeki cümle uzunluğunu, eksik altyazı ve medyayı kontrol ediyor. Erişilebilirlik Playwright ve axe-core ile otomatik test ediliyor.",
       challenges:
-        "Yanıt süresini 2 saniyenin altında tutarken oturumlar arasında bağlamı korumak gerekiyordu. WhatsApp’ın hız sınırlarını ve tekrar gelen mesajları da yönetmek zorundaydım.",
+        "Kolay okunur metin kurallarına uymak için içerik her değişiklikte otomatik denetlenmeliydi. Üniversitenin içerik onayı, içerik ekibinin üretimi ve teknik yayın aynı iş akışına oturtulmalıydı.",
       lessons:
-        "Tutarlı yanıt için prompt tasarımının ne kadar belirleyici olduğunu gördüm. Redis, bağlamı hızlı okumak için vazgeçilmez oldu. Doğru webhook doğrulaması ciddi güvenlik sorunlarını baştan önlüyor.",
+        "Erişilebilirlik tasarımın sonunda eklenen bir katman değil. İçerik, medya ve arayüz aynı kurallardan beslendiğinde sürdürülebilir oluyor.",
     },
     en: {
-      title: "WhatsApp AI Chatbot",
+      title: "Accessible Digital Learning Modules",
       summary:
-        "A WhatsApp bot that answers common questions, schedules appointments and hands difficult ones to a person.",
+        "Gallipoli peace education modules for adults with disabilities, opened by QR and NFC, with easy-read text, sign language and audio narration.",
       problem:
-        "The customer support team was overwhelmed by repetitive questions. Response times grew and satisfaction dropped.",
+        "A peace education project run jointly by a university and a city council had to present its content in a way adults with different disabilities could access. Six modules in two languages, with easy-read versions, sign language videos, narration and printed materials, had to be produced from a single source with an approval process.",
       solution:
-        "I built a chatbot on OpenAI GPT-4 with a custom knowledge base and conversation memory. It takes on routine questions and passes complex ones to an agent.",
+        "I built a system that produces all content from a single source. Six modules are published in Turkish and English, with easy-read versions, Turkish Sign Language videos, captions and audio narration. QR and NFC tags at physical stations open the matching module. Large-print PDFs, Braille and educator publications are generated from the same data. An admin panel handles media uploads and approvals, and every unapproved page shows a draft notice.",
       architecture:
-        "FastAPI receives webhook messages from the WhatsApp Business API. Each message goes through intent classification, knowledge base retrieval, GPT-4 completion and delivery. Redis caches conversation context, and PostgreSQL stores conversation history and user profiles.",
+        "The site is generated with Eleventy from Markdown and Nunjucks templates. Module details live in a single data file that feeds the web pages, QR codes and printed output. Check scripts verify word limits, sentence length in easy-read text, and missing captions and media. Accessibility is tested automatically with Playwright and axe-core.",
       challenges:
-        "The bot had to keep context across sessions while staying under 2 seconds of response time. I also had to handle WhatsApp’s rate limits and duplicate messages.",
+        "To follow easy-read rules, content had to be checked automatically on every change. The university’s content approval, the content team’s production and the technical publishing had to fit into one workflow.",
       lessons:
-        "I saw how much prompt design decides output consistency. Redis proved essential for fast context retrieval. Proper webhook validation prevents serious security issues from the start.",
+        "Accessibility is not a layer added at the end of design. It becomes sustainable when content, media and interface are driven by the same rules.",
     },
   },
   {
     slug: "ai-speech-to-text-platform",
-    year: 2024,
     technologies: ["Python", "FastAPI", "OpenAI Whisper", "WebSocket", "PostgreSQL", "React", "Docker"],
     tr: {
       title: "Ses-Metin Platformu",
@@ -160,7 +291,6 @@ export const projects: Project[] = [
   },
   {
     slug: "automation-pipeline-engine",
-    year: 2024,
     technologies: ["Node.js", "Express", "React", "PostgreSQL", "Redis", "Docker"],
     tr: {
       title: "Otomasyon Motoru",
@@ -195,7 +325,6 @@ export const projects: Project[] = [
   },
   {
     slug: "data-processing-etl",
-    year: 2024,
     technologies: ["Python", "Pandas", "Airflow", "SQLAlchemy", "PostgreSQL", "Redis", "Docker"],
     tr: {
       title: "Veri İşleme Altyapısı",

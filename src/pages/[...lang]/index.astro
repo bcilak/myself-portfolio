@@ -34,7 +34,6 @@ const t = text[locale];
       {
         projects.map((p) => (
           <article class="card">
-            <p class="label">// {p.year}</p>
             <h3 class="h3">{p[locale].title}</h3>
             <p class="desc">{p[locale].summary}</p>
             <p class="tech">{p.technologies.slice(0, 4).join(", ")}</p>
