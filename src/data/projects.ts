@@ -19,6 +19,41 @@ export interface Project extends Record<Locale, ProjectText> {
 /** Ana sayfada bu sırayla listelenir; ilki geniş kartta gösterilir. */
 export const projects: Project[] = [
   {
+    slug: "ai-assistant-platform",
+    year: 2026,
+    technologies: ["Python", "FastAPI", "LangChain", "ChromaDB", "Celery", "Redis", "Next.js", "WhatsApp Business API"],
+    tr: {
+      title: "Akıllı Yapay Zeka Asistanları",
+      summary:
+        "İşletmelerin kendi verileriyle eğittiği, web sitesinde, WhatsApp’ta ve Instagram’da müşterilere yanıt veren yapay zeka asistanı platformu.",
+      problem:
+        "İşletmelere web sitesinden, WhatsApp’tan ve Instagram’dan sürekli aynı sorular geliyor: ürün, fiyat, stok, sipariş. Her kanalı ayrı takip etmek zaman alıyor, mesai dışında gelen sorular yanıtsız kalıyor. Hazır botlar işletmenin kendi bilgisini bilmediği için genel ve çoğu zaman yanlış yanıtlar veriyor.",
+      solution:
+        "Her işletmenin kendi asistanını kurabildiği bir platform geliştirdim. Asistan yüklenen belgelerden, taranan web sayfalarından ve bağlı e-ticaret mağazasından öğreniyor. Web sitesine eklenen sohbet penceresinden, WhatsApp’tan ve Instagram’dan gelen mesajlara bu bilgiyle yanıt veriyor. Bütün konuşmalar tek bir gelen kutusunda toplanıyor.",
+      architecture:
+        "FastAPI arka ucu, LangChain ile kurulmuş bir RAG (getirme destekli üretim) hattı çalıştırıyor. Belgeler ve web sayfaları parçalara bölünüp ChromaDB’de vektör olarak saklanıyor. Arama, anlamsal benzerlik ile anahtar kelime (BM25) sonuçlarını birleştiriyor. Dil modeli olarak OpenAI, Google Gemini ya da Anthropic Claude seçilebiliyor. Site tarama ve eğitim işleri Celery ve Redis ile arka planda yürüyor. WooCommerce, Shopify, Ticimax ve IdeaSoft bağlantıları asistanın güncel ürün bilgisine ulaşmasını sağlıyor. Yönetim paneli Next.js ile yazıldı.",
+      challenges:
+        "Her işletmenin verisini ayrı tutmak ve asistanın yalnızca o işletmenin bilgisiyle yanıt vermesini sağlamak gerekiyordu. Kanalların mesaj biçimleri ve kuralları farklı olduğu için hepsini tek bir konuşma yapısına oturtmak da ayrı bir işti.",
+      lessons:
+        "Yanıt kalitesini model seçiminden çok verinin nasıl parçalandığı ve arandığı belirliyor. Anlamsal aramayı anahtar kelime aramasıyla birleştirmek, ürün kodu ve marka adı gibi tam eşleşme isteyen sorularda işe yarıyor.",
+    },
+    en: {
+      title: "Smart AI Assistants",
+      summary:
+        "A platform for AI assistants that businesses train on their own data and that answer customers on their website, WhatsApp and Instagram.",
+      problem:
+        "Businesses keep getting the same questions on their website, WhatsApp and Instagram: products, prices, stock, orders. Following each channel separately takes time, and questions that arrive after hours go unanswered. Off-the-shelf bots don’t know the business, so their answers are generic and often wrong.",
+      solution:
+        "I built a platform where each business can set up its own assistant. The assistant learns from uploaded documents, crawled web pages and the connected online store. It uses that knowledge to answer messages from a chat window on the website, WhatsApp and Instagram. All conversations land in a single inbox.",
+      architecture:
+        "A FastAPI backend runs a RAG (retrieval-augmented generation) pipeline built with LangChain. Documents and web pages are split into chunks and stored as vectors in ChromaDB. Search combines semantic similarity with keyword (BM25) results. The language model can be OpenAI, Google Gemini or Anthropic Claude. Crawling and training jobs run in the background with Celery and Redis. WooCommerce, Shopify, Ticimax and IdeaSoft connections give the assistant current product information. The admin panel is built with Next.js.",
+      challenges:
+        "Each business’s data had to stay separate, and the assistant had to answer only from that business’s knowledge. Every channel has its own message format and rules, so fitting them into one conversation model was a job of its own.",
+      lessons:
+        "How data is chunked and searched matters more for answer quality than which model is used. Combining semantic and keyword search helps with questions that need exact matches, such as product codes and brand names.",
+    },
+  },
+  {
     slug: "cbs-spatial-decision-support-system",
     year: 2026,
     technologies: ["Next.js", "React", "TypeScript", "MongoDB", "Leaflet", "GeoJSON", "Tailwind CSS"],

@@ -3,8 +3,10 @@ export const locales: Locale[] = ["tr", "en"];
 
 export const person = {
   name: "Barış Çilak",
-  /** Doldurulunca sitede herkese açık görünür. Boşken iletişim düğmesi LinkedIn'e gider. */
+  /** Doldurulunca altbilgide herkese açık görünür. */
   email: "",
+  /** "Projeni anlat" düğmeleri bu numaraya WhatsApp mesajı açar. Ülke koduyla, yalnızca rakam. */
+  whatsapp: "905350537426",
   github: "https://github.com/bcilak",
   linkedin: "https://linkedin.com/in/bariscilak",
 };
@@ -12,6 +14,11 @@ export const person = {
 /** Sayfa adresi: Türkçe kökte, İngilizce /en altında. */
 export function href(locale: Locale, path = "") {
   return (locale === "en" ? "/en" : "") + path || "/";
+}
+
+/** Hazır mesajla WhatsApp sohbeti açan adres. */
+export function whatsappHref(locale: Locale) {
+  return `https://wa.me/${person.whatsapp}?text=${encodeURIComponent(text[locale].whatsappMessage)}`;
 }
 
 /** Ana sayfadaki bir bölümün adresi. */
@@ -40,6 +47,7 @@ export const text = {
     about: "Hakkımda",
     stack: "Teknolojiler",
     cta: "Projeni anlat",
+    whatsappMessage: "Merhaba Barış, bir projem hakkında konuşmak istiyorum.",
     otherLocale: "English",
     role: "Bilgisayar mühendisi",
     headline: "Dağınık işleri çalışan sistemlere çeviriyorum.",
@@ -75,6 +83,7 @@ export const text = {
     about: "About",
     stack: "Technologies",
     cta: "Describe your project",
+    whatsappMessage: "Hi Barış, I’d like to talk about a project.",
     otherLocale: "Türkçe",
     role: "Computer engineer",
     headline: "I turn scattered work into systems that run.",

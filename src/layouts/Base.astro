@@ -3,7 +3,7 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/space-grotesk";
 import "@fontsource-variable/jetbrains-mono";
 import "../styles/global.css";
-import { href, person, section, text, type Locale } from "../data/site";
+import { href, person, section, text, whatsappHref, type Locale } from "../data/site";
 
 interface Props {
   locale: Locale;
@@ -74,7 +74,7 @@ const jsonLd = {
           <a class="link" href={section(locale, "about")}>{t.about}</a>
           <a class="link" href={section(locale, "stack")}>{t.stack}</a>
           <a class="link lang" href={href(other, path)} lang={other} hreflang={other}>{t.otherLocale}</a>
-          <a class="btn primary" href={section(locale, "contact")}>{t.cta}</a>
+          <a class="btn primary" href={whatsappHref(locale)} target="_blank" rel="noopener">{t.cta}</a>
         </div>
       </nav>
     </header>
@@ -86,6 +86,7 @@ const jsonLd = {
       <span class="links">
         <a href={person.github}>GitHub</a>
         <a href={person.linkedin}>LinkedIn</a>
+        <a href={whatsappHref(locale)} target="_blank" rel="noopener">WhatsApp</a>
         {person.email && <a href={`mailto:${person.email}`}>{person.email}</a>}
       </span>
     </footer>
