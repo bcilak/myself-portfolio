@@ -12,5 +12,7 @@
     "not_found_handling": "404-page"
   },
   // İletişim formu talepleri bu bağlantıyla gönderilir. Alıcı adres CONTACT_TO gizli değişkenindedir.
-  "send_email": [{ "name": "EMAIL" }]
+  "send_email": [{ "name": "EMAIL" }],
+  // Worker kayıtları (console.error dahil) panelde Observability altında görünür.
+  "observability": { "enabled": true }
 }

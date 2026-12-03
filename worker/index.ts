@@ -100,7 +100,7 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
 
   if (!env.CONTACT_TO) {
     console.error("CONTACT_TO tanımlı değil: talep iletilemedi.");
-    return reply(request, lang, "failed");
+    return reply(request, lang, "failed", "CONTACT_TO_MISSING");
   }
 
   const date = new Intl.DateTimeFormat("tr-TR", {
@@ -132,19 +132,22 @@ async function contact(request: Request, env: Env, url: URL): Promise<Response> 
   } catch (error) {
     const code = (error as { code?: string }).code ?? "";
     console.error("Talep e-postası gönderilemedi", code, error);
-    return reply(request, lang, "failed");
+    return reply(request, lang, "failed", code || "SEND_FAILED");
   }
 
   return reply(request, lang, "ok");
 }
 
-/** Formu JavaScript ile gönderen sayfaya JSON, JavaScript'siz gönderime basit bir sayfa döner. */
-function reply(request: Request, lang: Lang, outcome: Outcome): Response {
+/**
+ * Formu JavaScript ile gönderen sayfaya JSON, JavaScript'siz gönderime basit bir sayfa döner.
+ * Gönderim başarısızsa JSON'a gizli bilgi içermeyen bir hata kodu eklenir (ör. E_SENDER_DOMAIN_NOT_AVAILABLE).
+ */
+function reply(request: Request, lang: Lang, outcome: Outcome, code?: string): Response {
   const status = outcome === "ok" ? 200 : outcome === "invalid" ? 400 : 502;
   const text = messages[lang][outcome];
 
   if (request.headers.get("Accept")?.includes("application/json")) {
-    return Response.json({ ok: outcome === "ok", message: text }, { status });
+    return Response.json({ ok: outcome === "ok", message: text, ...(code && { code }) }, { status });
   }
 
   const home = lang === "en" ? "/en#contact" : "/#contact";
