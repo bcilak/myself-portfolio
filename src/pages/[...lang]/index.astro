@@ -1,0 +1,87 @@
+---
+import Base from "../../layouts/Base.astro";
+import Pattern from "../../components/Pattern.astro";
+import { projects } from "../../data/projects";
+import { href, locales, person, section, stack, text } from "../../data/site";
+
+export function getStaticPaths() {
+  return locales.map((locale) => ({
+    params: { lang: locale === "tr" ? undefined : locale },
+    props: { locale },
+  }));
+}
+const { locale } = Astro.props;
+const t = text[locale];
+const contactHref = person.email ? `mailto:${person.email}` : person.linkedin;
+---
+
+<Base locale={locale} title={t.title} description={t.description}>
+  <section class="hero wrap">
+    <div>
+      <p class="label">// {t.role}</p>
+      <h1 class="display">{t.headline}</h1>
+      <p class="lead">{t.intro}</p>
+      <p class="actions">
+        <a class="btn primary" href={section(locale, "contact")}>{t.cta}</a>
+        <a class="btn outline" href={section(locale, "projects")}>{t.seeProjects}</a>
+      </p>
+    </div>
+    <Pattern label={t.pattern} />
+  </section>
+
+  <section class="wrap" id="projects">
+    <h2 class="h1">{t.projects}</h2>
+    <div class="cards">
+      {
+        projects.map((p) => (
+          <article class="card">
+            <p class="label">// {p.year}</p>
+            <h3 class="h3">{p[locale].title}</h3>
+            <p class="desc">{p[locale].summary}</p>
+            <p class="tech">{p.technologies.slice(0, 4).join(", ")}</p>
+            <a class="more" href={href(locale, `/projects/${p.slug}`)} aria-label={`${t.details}: ${p[locale].title}`}>
+              {t.details} →
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="wrap split" id="about">
+    <h2 class="h1">{t.about}</h2>
+    <div class="prose">
+      {t.aboutBody.map((p) => <p>{p}</p>)}
+    </div>
+  </section>
+
+  <section class="wrap split" id="stack">
+    <h2 class="h1">{t.stack}</h2>
+    <dl class="stack">
+      {
+        stack.map((group) => (
+          <div class="row">
+            <dt>{group.name[locale]}</dt>
+            <dd>
+              <ul class="chips">
+                {group.items.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
+
+  <section class="wrap" id="contact">
+    <div class="highlight">
+      <div>
+        <h2 class="h1">{t.contactTitle}</h2>
+        <p>{t.contactBody}</p>
+      </div>
+      <a class="btn accent" href={contactHref}>{t.cta}</a>
+    </div>
+  </section>
+</Base>

@@ -1,280 +1,196 @@
-export interface Project {
-    id: string;
-    slug: string;
-    title: string;
-    shortDescription: string;
-    description: string;
-    technologies: string[];
-    githubUrl: string;
-    demoUrl: string;
-    featured: boolean;
-    problem: string;
-    solution: string;
-    architecture: string;
-    challenges: string;
-    lessons: string;
-    screenshots: string[];
-    createdAt: string;
-    views?: number;
-    likes?: number;
+import type { Locale } from "./site";
+
+interface ProjectText {
+  title: string;
+  summary: string;
+  problem: string;
+  solution: string;
+  architecture: string;
+  challenges: string;
+  lessons: string;
 }
 
-export const projectsEn: Project[] = [
-    {
-        id: "1",
-        slug: "whatsapp-ai-chatbot",
-        title: "WhatsApp AI Chatbot",
-        shortDescription:
-            "An intelligent WhatsApp chatbot powered by OpenAI GPT-4 for automated customer support.",
-        description:
-            "A production-ready WhatsApp chatbot that integrates the WhatsApp Business API with OpenAI GPT-4 to deliver intelligent, context-aware automated responses. The bot handles FAQs, appointment scheduling, and escalates complex queries to human agents.",
-        technologies: ["Python", "FastAPI", "OpenAI API", "WhatsApp Business API", "PostgreSQL", "Redis", "Docker"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "Customer support teams were overwhelmed with repetitive queries, causing long response times and poor customer satisfaction scores.",
-        solution:
-            "Built an AI-powered chatbot using OpenAI GPT-4 with a custom knowledge base and conversation memory, reducing support load by 70%.",
-        architecture:
-            "FastAPI backend handles incoming webhook messages from WhatsApp Business API. Messages are processed through a pipeline: intent classification → knowledge base retrieval → GPT-4 completion → response delivery. Redis caches conversation context for multi-turn dialogues. PostgreSQL stores conversation history and user profiles.",
-        challenges:
-            "The main challenge was maintaining conversation context across sessions while keeping response latency under 2 seconds. Also had to handle WhatsApp's rate limiting and message deduplication.",
-        lessons:
-            "Learned the importance of prompt engineering for consistent output quality. Redis proved essential for sub-second context retrieval. Proper webhook validation prevents significant security issues.",
-        screenshots: [],
-        createdAt: "2024-11-01",
+export interface Project extends Record<Locale, ProjectText> {
+  slug: string;
+  year: number;
+  technologies: string[];
+}
+
+/** Ana sayfada bu sırayla listelenir; ilki geniş kartta gösterilir. */
+export const projects: Project[] = [
+  {
+    slug: "cbs-spatial-decision-support-system",
+    year: 2026,
+    technologies: ["Next.js", "React", "TypeScript", "MongoDB", "Leaflet", "GeoJSON", "Tailwind CSS"],
+    tr: {
+      title: "CBS Konumsal Karar Destek Sistemi",
+      summary:
+        "Saha verilerini harita üzerinde toplayan, filtreleyen ve rapora dönüştüren coğrafi bilgi sistemi (CBS).",
+      problem:
+        "Konuma bağlı operasyon verileri manuel listelerde, yerel dosyalarda ve kopuk saha notlarında duruyordu. Bölgelerin durumunu görmek, lokasyonları karşılaştırmak, işleri önceliklendirmek ve güvenilir rapor üretmek zordu.",
+      solution:
+        "Harita merkezli bir platform geliştirdim. Kayıtlar konumlarıyla birlikte görüntüleniyor, filtreleniyor, detaylandırılıyor ve rapora dönüşüyor.",
+      architecture:
+        "Ön yüzde etkileşimli harita, bölge filtreleri, katman kontrolleri, detay panelleri ve yönetim ekranları var. Veriler MongoDB’de modelleniyor ve Next.js API route’ları üzerinden yönetiliyor. GeoJSON uyumlu yapı, yeni harita katmanlarına ve dış CBS entegrasyonlarına açık.",
+      challenges:
+        "En büyük zorluk, ham coğrafi veriyi herkesin rahat kullanabileceği bir ekrana çevirmekti. Arayüz günlük kullanıcı için sade kalırken katmanları, detaylı kayıtları ve filtreleri de taşımalıydı.",
+      lessons:
+        "Konumsal veri modellemeyi ve harita tabanlı arayüz düşünmeyi bu projede pekiştirdim. Karmaşık bilgiyi sade göstermek, yeni özellik eklemekten daha çok emek istiyor.",
     },
-    {
-        id: "2",
-        slug: "ai-speech-to-text-platform",
-        title: "AI Speech-to-Text Platform",
-        shortDescription:
-            "Real-time speech transcription and analysis platform using OpenAI Whisper and custom NLP pipelines.",
-        description:
-            "A scalable platform for real-time audio transcription with speaker diarization, sentiment analysis, and keyword extraction. Used for meeting transcription, call center analytics, and content accessibility.",
-        technologies: ["Python", "FastAPI", "OpenAI Whisper", "Docker", "PostgreSQL", "WebSocket", "React"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "Organizations needed accurate, real-time transcription of meetings and calls with actionable insights, but existing solutions were expensive or inaccurate in Turkish.",
-        solution:
-            "Built a custom pipeline around OpenAI Whisper with post-processing NLP steps for speaker identification, sentiment analysis, and automatic summarization.",
-        architecture:
-            "WebSocket server receives audio streams in chunks, queues them in Redis for processing, and runs Whisper inference on GPU. NLP pipeline extracts entities, sentiments, and generates summaries. Results are streamed back to clients in real-time via WebSocket.",
-        challenges:
-            "Real-time processing with Whisper required careful chunking strategy to balance accuracy and latency. Speaker diarization was complex and required training custom embeddings.",
-        lessons:
-            "GPU resource management is critical for cost efficiency. Proper audio preprocessing (noise reduction, normalization) dramatically improves Whisper accuracy.",
-        screenshots: [],
-        createdAt: "2024-08-15",
+    en: {
+      title: "GIS Spatial Decision Support System",
+      summary:
+        "A geographic information system (GIS) that collects field data on a map, filters it and turns it into reports.",
+      problem:
+        "Location-based operational data was scattered across manual lists, local files and disconnected field notes. It was hard to see what was happening in each region, compare locations, prioritize work and produce reliable reports.",
+      solution:
+        "I built a map-first platform. Records are viewed with their location, filtered, detailed and turned into reports.",
+      architecture:
+        "The frontend has an interactive map, region filters, layer controls, detail panels and admin screens. Data is modeled in MongoDB and managed through Next.js API routes. GeoJSON-compatible structures keep the system open to new map layers and external GIS integrations.",
+      challenges:
+        "The main challenge was turning raw geographic data into a screen anyone can use comfortably. The interface had to stay simple for daily users while still supporting layers, detailed records and filtering.",
+      lessons:
+        "This project strengthened my spatial data modeling and map-based interface thinking. Showing complex information simply takes more effort than adding another feature.",
     },
-    {
-        id: "3",
-        slug: "automation-pipeline-engine",
-        title: "Automation Pipeline Engine",
-        shortDescription:
-            "A no-code automation engine integrating 50+ services with visual workflow builder.",
-        description:
-            "A Power Automate-inspired automation platform allowing business teams to create multi-step workflows connecting CRM, ERP, email, and communication tools without writing code.",
-        technologies: ["Node.js", "Express", "React", "PostgreSQL", "Docker", "Redis", "Power Automate"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "Business teams spent hours on manual data entry between disconnected systems. IT was the bottleneck for every integration request.",
-        solution:
-            "Developed a visual workflow builder with 50+ pre-built connectors, enabling business users to automate cross-system workflows themselves.",
-        architecture:
-            "React-based drag-and-drop workflow editor sends workflow definitions to Node.js execution engine. Workflows are stored as JSON DAGs in PostgreSQL. Worker processes execute workflow steps with retry logic, error handling, and execution logs stored per step.",
-        challenges:
-            "Building reliable retry and error recovery for long-running workflows involving external API calls was complex. Rate limiting across different provider APIs required an intelligent throttling layer.",
-        lessons:
-            "Event-driven architecture significantly improves reliability over polling. Clear error messages and visual debugging tools are more valuable than extra features.",
-        screenshots: [],
-        createdAt: "2024-05-20",
+  },
+  {
+    slug: "whatsapp-ai-chatbot",
+    year: 2024,
+    technologies: ["Python", "FastAPI", "OpenAI API", "WhatsApp Business API", "PostgreSQL", "Redis", "Docker"],
+    tr: {
+      title: "WhatsApp Yapay Zeka Botu",
+      summary:
+        "Sık sorulan soruları yanıtlayan, randevu planlayan ve zor soruları insana aktaran WhatsApp botu.",
+      problem:
+        "Müşteri destek ekibi tekrarlayan sorularla boğuşuyordu. Yanıt süreleri uzuyor, memnuniyet düşüyordu.",
+      solution:
+        "Özel bilgi tabanı ve konuşma belleği olan, OpenAI GPT-4 kullanan bir sohbet botu geliştirdim. Bot rutin soruları üstleniyor, karmaşık olanları temsilciye aktarıyor.",
+      architecture:
+        "FastAPI, WhatsApp Business API’den gelen webhook mesajlarını karşılıyor. Her mesaj sırayla niyet sınıflandırması, bilgi tabanı araması, GPT-4 yanıtı ve teslim adımlarından geçiyor. Redis konuşma bağlamını önbellekte tutuyor, PostgreSQL konuşma geçmişini ve kullanıcı profillerini saklıyor.",
+      challenges:
+        "Yanıt süresini 2 saniyenin altında tutarken oturumlar arasında bağlamı korumak gerekiyordu. WhatsApp’ın hız sınırlarını ve tekrar gelen mesajları da yönetmek zorundaydım.",
+      lessons:
+        "Tutarlı yanıt için prompt tasarımının ne kadar belirleyici olduğunu gördüm. Redis, bağlamı hızlı okumak için vazgeçilmez oldu. Doğru webhook doğrulaması ciddi güvenlik sorunlarını baştan önlüyor.",
     },
-    {
-        id: "4",
-        slug: "data-processing-etl",
-        title: "Data Processing & ETL Framework",
-        shortDescription:
-            "High-performance ETL framework processing millions of records daily with data quality checks.",
-        description:
-            "A Python-based ETL framework for processing large-scale data from multiple sources (APIs, databases, files), applying transformations, running quality checks, and loading into a data warehouse.",
-        technologies: ["Python", "PostgreSQL", "Docker", "Pandas", "SQLAlchemy", "Airflow", "Redis"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: false,
-        problem:
-            "Multiple legacy data pipelines were failing silently, delivering stale and incorrect data to business dashboards.",
-        solution:
-            "Rewrote all pipelines using a unified ETL framework with comprehensive logging, data quality assertions, and automated alerts.",
-        architecture:
-            "Airflow orchestrates daily ETL runs. Python extraction modules pull data from sources, pandas transforms and validates records, SQLAlchemy loads to PostgreSQL. Data quality checks run as separate tasks with anomaly detection.",
-        challenges:
-            "Handling schema evolution in source systems without breaking downstream pipelines required a flexible schema registry approach.",
-        lessons:
-            "Data contracts between teams prevent most pipeline failures. Monitoring data freshness is as important as monitoring errors.",
-        screenshots: [],
-        createdAt: "2024-02-10",
+    en: {
+      title: "WhatsApp AI Chatbot",
+      summary:
+        "A WhatsApp bot that answers common questions, schedules appointments and hands difficult ones to a person.",
+      problem:
+        "The customer support team was overwhelmed by repetitive questions. Response times grew and satisfaction dropped.",
+      solution:
+        "I built a chatbot on OpenAI GPT-4 with a custom knowledge base and conversation memory. It takes on routine questions and passes complex ones to an agent.",
+      architecture:
+        "FastAPI receives webhook messages from the WhatsApp Business API. Each message goes through intent classification, knowledge base retrieval, GPT-4 completion and delivery. Redis caches conversation context, and PostgreSQL stores conversation history and user profiles.",
+      challenges:
+        "The bot had to keep context across sessions while staying under 2 seconds of response time. I also had to handle WhatsApp’s rate limits and duplicate messages.",
+      lessons:
+        "I saw how much prompt design decides output consistency. Redis proved essential for fast context retrieval. Proper webhook validation prevents serious security issues from the start.",
     },
-    {
-        id: "5",
-        slug: "cbs-spatial-decision-support-system",
-        title: "CBS Spatial Decision Support System",
-        shortDescription:
-            "A GIS-powered decision support system that turns location-based field data into clear operational insights.",
-        description:
-            "A comprehensive CBS (Geographic Information System) platform designed to collect, organize, visualize, and analyze spatial data from the field. The system brings map layers, asset records, region-based filtering, reporting, and operational follow-up into one dashboard so teams can make faster and more accurate decisions.",
-        technologies: ["Next.js", "React", "TypeScript", "MongoDB", "GIS", "Leaflet", "GeoJSON", "Tailwind CSS"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "Location-based operational data was scattered across manual lists, local files, and disconnected field notes. This made it difficult to see what was happening in each region, compare locations, prioritize work, and report progress with confidence.",
-        solution:
-            "Built a map-first CBS platform where spatial records can be viewed, filtered, enriched, and turned into practical reports. The system connects geographic context with business data, making every record easier to understand and every decision easier to justify.",
-        architecture:
-            "The frontend provides an interactive map interface with region filters, layer controls, detail panels, and responsive admin screens. Data is modeled with MongoDB and exposed through Next.js API routes. GeoJSON-compatible structures keep the system ready for future map layers, external GIS integrations, and richer spatial analysis workflows.",
-        challenges:
-            "The main challenge was translating raw geographic data into a clean decision-making experience. The interface had to stay simple for daily users while still supporting layered spatial data, detailed records, filtering, and future expansion.",
-        lessons:
-            "This project strengthened my spatial data modeling, map-based UI thinking, and product-oriented full-stack architecture. It showed that a strong developer does not only write features, but designs systems that make complex information feel usable, trustworthy, and decision-ready.",
-        screenshots: [],
-        createdAt: "2026-05-12",
+  },
+  {
+    slug: "ai-speech-to-text-platform",
+    year: 2024,
+    technologies: ["Python", "FastAPI", "OpenAI Whisper", "WebSocket", "PostgreSQL", "React", "Docker"],
+    tr: {
+      title: "Ses-Metin Platformu",
+      summary:
+        "Toplantı ve çağrıları gerçek zamanlı yazıya döken, konuşmacıları ayıran ve özet çıkaran platform.",
+      problem:
+        "Toplantı ve çağrıların doğru, gerçek zamanlı dökümüne ihtiyaç vardı. Mevcut çözümler ya pahalıydı ya da Türkçede hatalıydı.",
+      solution:
+        "OpenAI Whisper’ın etrafına konuşmacı tanıma, duygu analizi ve otomatik özetleme adımlarından oluşan bir işlem hattı kurdum.",
+      architecture:
+        "WebSocket sunucusu sesi parçalar halinde alıyor, Redis’te sıraya koyuyor ve Whisper’ı GPU üzerinde çalıştırıyor. Dil işleme hattı metinden varlıkları, duyguyu ve özeti çıkarıyor. Sonuçlar yine WebSocket ile anında kullanıcıya dönüyor.",
+      challenges:
+        "Whisper’ı gerçek zamanlı çalıştırmak, doğruluk ile gecikme arasında dikkatli bir parçalama stratejisi istedi. Konuşmacı ayrıştırma da özel ses temsilleri eğitmeyi gerektirdi.",
+      lessons:
+        "GPU kaynağını iyi yönetmek maliyeti doğrudan belirliyor. Gürültü azaltma ve ses seviyesi eşitleme gibi ön işlemler Whisper’ın doğruluğunu belirgin biçimde artırıyor.",
     },
+    en: {
+      title: "Speech-to-Text Platform",
+      summary:
+        "A platform that transcribes meetings and calls in real time, separates speakers and writes summaries.",
+      problem:
+        "Teams needed accurate, real-time transcripts of meetings and calls. Existing solutions were either expensive or inaccurate in Turkish.",
+      solution:
+        "I built a pipeline around OpenAI Whisper with speaker identification, sentiment analysis and automatic summarization steps.",
+      architecture:
+        "A WebSocket server receives audio in chunks, queues them in Redis and runs Whisper on a GPU. The language pipeline extracts entities, sentiment and a summary. Results stream back to the user over WebSocket.",
+      challenges:
+        "Running Whisper in real time required a careful chunking strategy to balance accuracy and latency. Speaker diarization also required training custom embeddings.",
+      lessons:
+        "Managing GPU resources well directly decides the cost. Preprocessing such as noise reduction and normalization clearly improves Whisper’s accuracy.",
+    },
+  },
+  {
+    slug: "automation-pipeline-engine",
+    year: 2024,
+    technologies: ["Node.js", "Express", "React", "PostgreSQL", "Redis", "Docker"],
+    tr: {
+      title: "Otomasyon Motoru",
+      summary:
+        "CRM, ERP ve e-posta araçlarını kod yazmadan birbirine bağlayan görsel iş akışı düzenleyicisi.",
+      problem:
+        "Ekipler birbirine bağlı olmayan sistemler arasında saatlerce elle veri giriyordu. Her entegrasyon talebi BT ekibinde sıra bekliyordu.",
+      solution:
+        "Hazır bağlantılar içeren görsel bir iş akışı düzenleyicisi geliştirdim. İş birimleri sistemler arası akışları kendileri kurabiliyor.",
+      architecture:
+        "React tabanlı sürükle-bırak düzenleyici, akış tanımlarını Node.js motoruna gönderiyor. Akışlar PostgreSQL’de JSON olarak, yönlü adım grafı biçiminde saklanıyor. İşçi süreçler adımları yeniden deneme ve hata yönetimiyle çalıştırıyor, her adımın kaydını tutuyor.",
+      challenges:
+        "Dış API’lere bağlı, uzun süren akışlarda güvenilir yeniden deneme ve hata kurtarma kurmak karmaşıktı. Her sağlayıcının hız sınırı farklı olduğu için ayrı bir kısıtlama katmanı gerekti.",
+      lessons:
+        "Olay güdümlü mimari, düzenli yoklamaya göre çok daha güvenilir. Anlaşılır hata mesajları ve görsel hata ayıklama, ek özelliklerden daha değerli.",
+    },
+    en: {
+      title: "Automation Engine",
+      summary:
+        "A visual workflow editor that connects CRM, ERP and email tools without writing code.",
+      problem:
+        "Teams spent hours entering data by hand between disconnected systems. Every integration request waited in the IT queue.",
+      solution:
+        "I built a visual workflow editor with ready-made connectors, so business teams can set up cross-system flows themselves.",
+      architecture:
+        "A React drag-and-drop editor sends workflow definitions to a Node.js engine. Workflows are stored in PostgreSQL as JSON, in the form of a directed graph of steps. Worker processes run the steps with retries and error handling, and log each one.",
+      challenges:
+        "Building reliable retries and error recovery for long-running flows that depend on external APIs was complex. Each provider has different rate limits, which required a separate throttling layer.",
+      lessons:
+        "Event-driven architecture is far more reliable than polling. Clear error messages and visual debugging are more valuable than extra features.",
+    },
+  },
+  {
+    slug: "data-processing-etl",
+    year: 2024,
+    technologies: ["Python", "Pandas", "Airflow", "SQLAlchemy", "PostgreSQL", "Redis", "Docker"],
+    tr: {
+      title: "Veri İşleme Altyapısı",
+      summary:
+        "API, veritabanı ve dosyalardan gelen veriyi toplayan, dönüştüren ve kalitesini denetleyen ETL altyapısı.",
+      problem:
+        "Eski veri hatları sessizce çöküyor, yönetim panellerine bayat ve yanlış veri gidiyordu.",
+      solution:
+        "Tüm hatları tek bir ETL altyapısında yeniden yazdım. Günlük tutma, veri kalitesi denetimi ve otomatik uyarılar ekledim.",
+      architecture:
+        "Günlük çalışmaları Airflow yönetiyor. Python modülleri veriyi kaynaklardan çekiyor, pandas dönüştürüp doğruluyor, SQLAlchemy PostgreSQL’e yüklüyor. Kalite denetimleri ayrı görevler olarak çalışıyor ve anormallikleri yakalıyor.",
+      challenges:
+        "Kaynak sistemlerde şema değiştiğinde sonraki hatları bozmamak için esnek bir şema kaydı yaklaşımı gerekti.",
+      lessons:
+        "Ekipler arasındaki veri sözleşmeleri hataların çoğunu önlüyor. Verinin güncelliğini izlemek, hataları izlemek kadar önemli.",
+    },
+    en: {
+      title: "Data Processing Framework",
+      summary:
+        "An ETL framework that collects data from APIs, databases and files, transforms it and checks its quality.",
+      problem:
+        "Legacy data pipelines were failing silently and sending stale, incorrect data to management dashboards.",
+      solution:
+        "I rewrote all pipelines in a single ETL framework, with logging, data quality checks and automatic alerts.",
+      architecture:
+        "Airflow runs the daily jobs. Python modules pull data from the sources, pandas transforms and validates it, and SQLAlchemy loads it into PostgreSQL. Quality checks run as separate tasks and catch anomalies.",
+      challenges:
+        "Schema changes in source systems could break downstream pipelines, so a flexible schema registry approach was needed.",
+      lessons:
+        "Data contracts between teams prevent most failures. Monitoring data freshness is as important as monitoring errors.",
+    },
+  },
 ];
-
-
-export const projectsTr: Project[] = [
-    {
-        id: "1",
-        slug: "whatsapp-ai-chatbot",
-        title: "WhatsApp Yapay Zeka Botu",
-        shortDescription:
-            "Otomatik müşteri desteği için OpenAI GPT-4 tarafından desteklenen akıllı bir WhatsApp sohbet robotu.",
-        description:
-            "Akıllı, bağlama duyarlı otomatik yanıtlar sunmak için WhatsApp Business API'sini OpenAI GPT-4 ile entegre eden, üretime hazır bir WhatsApp sohbet robotu. Bot, SSS'leri, randevu planlamasını yönetir ve karmaşık sorguları insan temsilcilere aktarır.",
-        technologies: ["Python", "FastAPI", "OpenAI API", "WhatsApp Business API", "PostgreSQL", "Redis", "Docker"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "Müşteri destek ekipleri tekrarlayan sorgularla boğuşuyordu, bu da uzun yanıt sürelerine ve düşük müşteri memnuniyeti puanlarına neden oluyordu.",
-        solution:
-            "Özel bir bilgi tabanı ve konuşma belleği ile OpenAI GPT-4 kullanarak, destek yükünü %70 oranında azaltan yapay zeka destekli bir sohbet robotu geliştirdik.",
-        architecture:
-            "FastAPI arka ucu, WhatsApp Business API'sinden gelen webhook mesajlarını işler. Mesajlar bir boru hattından geçer: niyet sınıflandırması → bilgi tabanı alımı → GPT-4 tamamlama → yanıt teslimi. Redis, çok turlu diyaloglar için konuşma bağlamını önbelleğe alır. PostgreSQL, konuşma geçmişini ve kullanıcı profillerini saklar.",
-        challenges:
-            "Ana zorluk, yanıt gecikmesini 2 saniyenin altında tutarken oturumlar arasında konuşma bağlamını korumaktı. Ayrıca WhatsApp'ın hız sınırlamasını ve mesaj tekilleştirmesini de yönetmek gerekiyordu.",
-        lessons:
-            "Tutarlı çıktı kalitesi için istem mühendisliğinin önemini öğrendim. Redis'in saniyenin altında bağlam alımı için çok önemli olduğu kanıtlandı. Uygun webhook doğrulaması önemli güvenlik sorunlarını önler.",
-        screenshots: [],
-        createdAt: "2024-11-01",
-    },
-    {
-        id: "2",
-        slug: "ai-speech-to-text-platform",
-        title: "Yapay Zeka Ses-Metin Platformu",
-        shortDescription:
-            "OpenAI Whisper ve özel NLP ardışık düzenleri kullanan gerçek zamanlı konuşma transkripsiyon ve analiz platformu.",
-        description:
-            "Konuşmacı ayrıştırma, duygu analizi ve anahtar kelime çıkarma ile gerçek zamanlı ses transkripsiyonu için ölçeklenebilir bir platform. Toplantı transkripsiyonu, çağrı merkezi analitiği ve içerik erişilebilirliği için kullanılır.",
-        technologies: ["Python", "FastAPI", "OpenAI Whisper", "Docker", "PostgreSQL", "WebSocket", "React"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "Kuruluşların eyleme dönüştürülebilir içgörülerle toplantı ve çağrıların doğru, gerçek zamanlı transkripsiyonuna ihtiyacı vardı, ancak mevcut çözümler pahalıydı veya Türkçe için hatalıydı.",
-        solution:
-            "Konuşmacı tanıma, duygu analizi ve otomatik özetleme için işlem sonrası NLP adımları ile OpenAI Whisper etrafında özel bir ardışık düzen oluşturduk.",
-        architecture:
-            "WebSocket sunucusu ses akışlarını parçalar halinde alır, işlenmek üzere Redis'te sıraya koyar ve GPU üzerinde Whisper çıkarımı çalıştırır. NLP boru hattı varlıkları, duyguları çıkarır ve özetler üretir. Sonuçlar WebSocket aracılığıyla gerçek zamanlı olarak istemcilere geri aktarılır.",
-        challenges:
-            "Whisper ile gerçek zamanlı işleme, doğruluk ve gecikmeyi dengelemek için dikkatli bir parçalama stratejisi gerektiriyordu. Konuşmacı ayrıştırma karmaşıktı ve özel yerleştirmelerin eğitilmesini gerektiriyordu.",
-        lessons:
-            "GPU kaynak yönetimi maliyet verimliliği için kritik öneme sahiptir. Uygun ses ön işleme (gürültü azaltma, normalleştirme) Whisper doğruluğunu önemli ölçüde artırır.",
-        screenshots: [],
-        createdAt: "2024-08-15",
-    },
-    {
-        id: "3",
-        slug: "automation-pipeline-engine",
-        title: "Otomasyon Boru Hattı Motoru",
-        shortDescription:
-            "Görsel iş akışı oluşturucu ile 50'den fazla hizmeti entegre eden kodsuz bir otomasyon motoru.",
-        description:
-            "İş ekiplerinin kod yazmadan CRM, ERP, e-posta ve iletişim araçlarını birbirine bağlayan çok adımlı iş akışları oluşturmasına olanak tanıyan Power Automate ilhamlı bir otomasyon platformu.",
-        technologies: ["Node.js", "Express", "React", "PostgreSQL", "Docker", "Redis", "Power Automate"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "İş ekipleri bağlantısız sistemler arasında manuel veri girişi için saatler harcıyordu. BT, her entegrasyon talebi için darboğaz oluşturuyordu.",
-        solution:
-            "İş kullanıcılarının sistemler arası iş akışlarını kendilerinin otomatikleştirmesini sağlayan 50'den fazla önceden oluşturulmuş konektöre sahip görsel bir iş akışı oluşturucu geliştirildi.",
-        architecture:
-            "React tabanlı sürükle-bırak iş akışı düzenleyicisi, iş akışı tanımlarını Node.js yürütme motoruna gönderir. İş akışları PostgreSQL'de JSON DAG'ler olarak saklanır. İşçi süreçleri, yeniden deneme mantığı, hata işleme ve her adımda saklanan yürütme günlükleri ile iş akışı adımlarını yürütür.",
-        challenges:
-            "Harici API çağrıları içeren uzun süreli iş akışları için güvenilir yeniden deneme ve hata kurtarma mekanizmaları oluşturmak karmaşıktı. Farklı sağlayıcı API'leri arasında oran sınırlaması, akıllı bir kısıtlama katmanı gerektiriyordu.",
-        lessons:
-            "Olay güdümlü mimari, sistem yoklamasına (polling) kıyasla güvenilirliği önemli ölçüde artırır. Net hata mesajları ve görsel hata ayıklama araçları, ekstra özelliklerden daha değerlidir.",
-        screenshots: [],
-        createdAt: "2024-05-20",
-    },
-    {
-        id: "4",
-        slug: "data-processing-etl",
-        title: "Veri İşleme ve ETL Çerçevesi",
-        shortDescription:
-            "Her gün milyonlarca kaydı veri kalitesi kontrolleriyle işleyen yüksek performanslı ETL çerçevesi.",
-        description:
-            "Birden fazla kaynaktan (API'ler, veritabanları, dosyalar) gelen büyük ölçekli verileri işlemek, dönüşümler uygulamak, kalite kontrolleri yapmak ve bir veri ambarına yüklemek için Python tabanlı bir ETL çerçevesi.",
-        technologies: ["Python", "PostgreSQL", "Docker", "Pandas", "SQLAlchemy", "Airflow", "Redis"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: false,
-        problem:
-            "Birden fazla eski veri hattı sessizce çöküyor, yöneticilere bayat ve yanlış veriler iletiyordu.",
-        solution:
-            "Kapsamlı günlük tutma, veri doğrulama ifadeleri ve otomatik uyarılarla birleşik bir ETL çerçevesi kullanarak tüm veri hatlarını yeniden yazdık.",
-        architecture:
-            "Airflow günlük ETL çalışmalarını yönetir. Python çıkarma modülleri kaynaklardan veri çeker, pandas kayıtları dönüştürür ve doğrular, SQLAlchemy PostgreSQL'e yükler. Veri kalitesi kontrolleri anomali tespiti ile ayrı görevler olarak çalıştırılır.",
-        challenges:
-            "Akıştaki alt sistemleri bozmadan kaynak sistemlerde şema değişimlerini yönetmek, esnek bir şema sicili yaklaşımına ihtiyaç duyuyordu.",
-        lessons:
-            "Ekipler arasındaki veri sözleşmeleri çoğu veri hattı hatasını önler. Veri tazeliğini izlemek, hataları izlemek kadar önemlidir.",
-        screenshots: [],
-        createdAt: "2024-02-10",
-    },
-    {
-        id: "5",
-        slug: "cbs-spatial-decision-support-system",
-        title: "CBS Konumsal Karar Destek Sistemi",
-        shortDescription:
-            "Saha ve lokasyon verilerini harita uzerinden okunabilir, raporlanabilir ve karar alinabilir hale getiren CBS tabanli sistem.",
-        description:
-            "CBS (Cografi Bilgi Sistemi) odakli bu platform; saha verilerini toplamak, duzenlemek, harita uzerinde gorsellestirmek, bolge bazli analiz etmek ve operasyonel takip sureclerine donusturmek icin hazirlandi. Harita katmanlari, kayit detaylari, filtreler, raporlama mantigi ve yonetim ekranlari tek bir panelde birleserek daginik veriyi net bir karar destek sistemine cevirir.",
-        technologies: ["Next.js", "React", "TypeScript", "MongoDB", "CBS", "Leaflet", "GeoJSON", "Tailwind CSS"],
-        githubUrl: "https://github.com/bcilak",
-        demoUrl: "#",
-        featured: true,
-        problem:
-            "Konuma bagli operasyonel veriler manuel listelerde, yerel dosyalarda ve kopuk saha notlarinda daginik duruyordu. Bu durum bolge bazli durumu gormeyi, lokasyonlari karsilastirmayi, onceliklendirme yapmayi ve guvenilir rapor uretmeyi zorlastiriyordu.",
-        solution:
-            "Harita merkezli bir CBS platformu gelistirildi. Kayitlar konumsal baglamiyla birlikte goruntulenebilir, filtrelenebilir, detaylandirilabilir ve rapora donusturulebilir hale geldi. Sistem, teknik veriyi is karari alinabilecek sade bir ekrana tasidi.",
-        architecture:
-            "On yuzde interaktif harita, bolge filtreleri, katman kontrolleri, detay panelleri ve responsive admin ekranlari yer aliyor. Veriler MongoDB tarafinda modelleniyor ve Next.js API route'lari uzerinden yonetiliyor. GeoJSON uyumlu yaklasim, ileride yeni harita katmanlari, dis CBS entegrasyonlari ve daha zengin konumsal analizler icin saglam bir temel olusturuyor.",
-        challenges:
-            "En buyuk zorluk ham cografi veriyi herkesin rahat kullanabilecegi bir karar deneyimine cevirmekti. Arayuz hem gunluk kullanicilar icin sade kalmali hem de katmanli veri, detayli kayit, filtreleme ve genisleme ihtiyaclarini tasiyabilmeliydi.",
-        lessons:
-            "Bu proje bana konumsal veri modelleme, harita tabanli arayuz dusunme ve urun odakli full-stack mimari konusunda ciddi bir seviye atlatti. Sadece kod yazan degil; karmasik bilgiyi sade, guvenilir ve karar aldiran bir sisteme donusturen bir gelistirici oldugumu guclu sekilde gosteriyor.",
-        screenshots: [],
-        createdAt: "2026-05-12",
-    },
-];
-
-
-export const getProjects = (locale: string) => locale === "tr" ? projectsTr : projectsEn;

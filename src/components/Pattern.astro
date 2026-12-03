@@ -1,0 +1,216 @@
+---
+// birsıfır deseni: 1 = hap, 0 = nokta. Her satır "baris" kelimesinin bir harfi (ASCII),
+// her satırda tek turuncu hap. Görünür olunca aynı 40 parça "Barış Çilak" yazısının
+// iskeletine uçar ve yerini gerçek Space Grotesk harflerine bırakır.
+interface Props {
+  label: string;
+}
+const { label } = Astro.props;
+
+type Stroke = [x1: number, y1: number, x2: number, y2: number];
+interface Glyph {
+  char: string;
+  /** Harfin 140px Space Grotesk 700 ile ölçülmüş yatay konumu. */
+  x: number;
+  /** Harfin iskeleti; taban çizgisi y = 0. */
+  strokes: Stroke[];
+  /** i'nin noktası: yazıda da kalan tek turuncu parça. */
+  dot?: [x: number, y: number];
+}
+
+const a: Stroke[] = [[20, -62, 48, -62], [58, -54, 58, -10], [28, -40, 54, -40], [15, -27, 15, -18], [24, -8, 46, -8], [62, -10, 69, -10]];
+const stem: Stroke = [18.5, -60, 18.5, -10];
+const tallStem: Stroke = [18.5, -88, 18.5, -10];
+
+const words: { baseline: number; glyphs: Glyph[] }[] = [
+  {
+    baseline: 181,
+    glyphs: [
+      { char: "B", x: 39, strokes: [[25, -88, 25, -10], [16, -88, 65, -88], [71, -78, 71, -62], [25, -50, 65, -50], [76, -38, 76, -22], [16, -10, 67, -10]] },
+      { char: "a", x: 128, strokes: a },
+      { char: "r", x: 204.9, strokes: [stem, [24, -60, 42, -60]] },
+      { char: "ı", x: 256.3, strokes: [stem] },
+      { char: "ş", x: 289.6, strokes: [[22, -62, 54, -62], [16, -53, 16, -47], [22, -38, 52, -34], [58, -26, 58, -18], [18, -8, 50, -8], [36, 10, 36, 19]] },
+    ],
+  },
+  {
+    baseline: 351,
+    glyphs: [
+      { char: "Ç", x: 46.7, strokes: [[32, -89, 62, -89], [16, -72, 16, -28], [32, -8, 62, -8], [47, 10, 47, 19]] },
+      { char: "ı", x: 132.9, strokes: [stem], dot: [19, -88] },
+      { char: "l", x: 166.1, strokes: [tallStem] },
+      { char: "a", x: 199.4, strokes: a },
+      { char: "k", x: 276.3, strokes: [tallStem, [64, -60, 28, -32], [38, -36, 66, -10]] },
+    ],
+  },
+];
+
+// Her parça bir başlangıç noktası, açı ve uzunluktur; uzunluk 0 ise nokta olur.
+const place = (x: number, y: number, angle: number) =>
+  `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) rotate(${angle.toFixed(1)}deg)`;
+
+const targets = ({ baseline, glyphs }: (typeof words)[number]) =>
+  glyphs.flatMap((g) => {
+    const list = g.strokes.map(([x1, y1, x2, y2]) => {
+      // Yukarı bakan ucu seçince hiçbir parça 90 dereceden fazla dönmez.
+      const up = y2 < y1 || (y2 === y1 && x2 > x1);
+      const [ax, ay, bx, by] = up ? [x1, y1, x2, y2] : [x2, y2, x1, y1];
+      return {
+        at: place(g.x + ax, baseline + ay, (Math.atan2(by - ay, bx - ax) * 180) / Math.PI),
+        length: Math.hypot(bx - ax, by - ay),
+        dot: false,
+      };
+    });
+    if (g.dot) list.push({ at: place(g.x + g.dot[0], baseline + g.dot[1], -90), length: 0.01, dot: true });
+    return list;
+  });
+
+const accents = [6, 1, 2, 4, 3];
+const letters = [..."baris"];
+const cells = letters.flatMap((letter, r) =>
+  [...letter.charCodeAt(0).toString(2).padStart(8, "0")].map((bit, c) => ({
+    r,
+    c,
+    at: place(43 + c * 40, 85 + r * 84, -90),
+    length: bit === "1" ? 42 : 0.01,
+    color: bit === "0" ? "var(--prussian-700)" : c === accents[r] ? "var(--orange)" : "var(--white)",
+  })),
+);
+
+// İlk 3 satır üst kelimeyi, son 2 satır alt kelimeyi yazar. Artan parçalar
+// kelimenin ilk parçalarıyla üst üste biner.
+const pieces = [cells.filter((p) => p.r < 3), cells.filter((p) => p.r >= 3)].flatMap((group, i) => {
+  const goal = targets(words[i]);
+  const slots = [...goal.slice(0, group.length - goal.length), ...goal];
+  return group
+    .sort((p, q) => p.c - q.c || p.r - q.r)
+    .map((from, n) => ({ from, to: slots[n], delay: from.c * 45 }));
+});
+---
+
+<button class="pattern" type="button" aria-label={label}>
+  <svg viewBox="0 0 402 464" aria-hidden="true">
+    {
+      pieces.map(({ from, to, delay }) => (
+        <line
+          class:list={{ dot: to.dot }}
+          x2="200"
+          style={`--a:${from.at};--a-len:${from.length}px;--a-color:${from.color};--b:${to.at};--b-len:${to.length.toFixed(1)}px;--delay:${delay}ms`}
+        />
+      ))
+    }
+    {letters.map((letter, r) => <text class="bit" x="366" y={91 + r * 84}>{letter}</text>)}
+    {
+      words.map(({ baseline, glyphs }) => (
+        <text class="word" x={glyphs.map((g) => g.x).join(" ")} y={baseline}>{glyphs.map((g) => g.char).join("")}</text>
+      ))
+    }
+  </svg>
+</button>
+
+<script>
+  const pattern = document.querySelector(".pattern");
+  if (pattern) {
+    let timer = 0;
+    pattern.addEventListener("click", () => {
+      clearTimeout(timer);
+      observer.disconnect();
+      pattern.classList.toggle("written");
+    });
+    // Desen görünür olunca bir kez kendiliğinden yazar; sonrası tıklamayla.
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        timer = window.setTimeout(() => pattern.classList.add("written"), 1200);
+      },
+      { threshold: 0.6 },
+    );
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) observer.observe(pattern);
+  }
+</script>
+
+<style>
+  .pattern {
+    display: block;
+    width: 100%;
+    padding: 0;
+    overflow: hidden;
+    background: var(--prussian);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+  }
+  svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  line {
+    stroke: var(--a-color);
+    stroke-width: 22px;
+    stroke-linecap: round;
+    stroke-dasharray: var(--a-len) 999px;
+    transform: var(--a);
+  }
+  .bit {
+    fill: var(--prussian-100);
+    font: 400 18px var(--font-mono);
+    text-anchor: middle;
+  }
+  .word {
+    fill: var(--white);
+    font: 700 140px var(--font-display);
+    opacity: 0;
+  }
+  .written line {
+    stroke: var(--white);
+    stroke-width: 14px;
+    stroke-dasharray: var(--b-len) 999px;
+    transform: var(--b);
+  }
+  .written line:not(.dot) {
+    opacity: 0;
+  }
+  .written .dot {
+    stroke: var(--orange);
+    stroke-width: 24px;
+  }
+  .written .bit {
+    opacity: 0;
+  }
+  .written .word {
+    opacity: 1;
+  }
+
+  /* Yazarken harfler hareketin sonunda belirir, parçalar onların altında söner.
+     Geri dönerken parçalar hemen görünür, harfler söner. */
+  @media (prefers-reduced-motion: no-preference) {
+    line {
+      --move: 900ms cubic-bezier(0.65, 0, 0.35, 1) var(--delay);
+      transition:
+        transform var(--move),
+        stroke var(--move),
+        stroke-width var(--move),
+        stroke-dasharray var(--move),
+        opacity 0ms;
+    }
+    .bit {
+      transition: opacity 400ms;
+    }
+    .word {
+      transition: opacity 200ms;
+    }
+    .written line {
+      transition:
+        transform var(--move),
+        stroke var(--move),
+        stroke-width var(--move),
+        stroke-dasharray var(--move),
+        opacity 150ms 1250ms;
+    }
+    .written .word {
+      transition: opacity 300ms 950ms;
+    }
+  }
+</style>

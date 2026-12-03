@@ -1,0 +1,100 @@
+---
+import "@fontsource-variable/inter";
+import "@fontsource-variable/space-grotesk";
+import "@fontsource-variable/jetbrains-mono";
+import "../styles/global.css";
+import { href, person, section, text, type Locale } from "../data/site";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  /** Dil öneki olmadan sayfa yolu, ör. "/projects/x". Ana sayfada boş. */
+  path?: string;
+  noindex?: boolean;
+}
+const { locale, title, description, path = "", noindex = false } = Astro.props;
+const t = text[locale];
+const other: Locale = locale === "tr" ? "en" : "tr";
+const url = (l: Locale) => new URL(href(l, path), Astro.site).href;
+const image = new URL("/og-image.png", Astro.site).href;
+const inProjects = path.startsWith("/projects/");
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: person.name,
+  url: new URL("/", Astro.site).href,
+  jobTitle: t.role,
+  sameAs: [person.github, person.linkedin],
+};
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      !noindex && (
+        <>
+          <link rel="canonical" href={url(locale)} />
+          <link rel="alternate" hreflang="tr" href={url("tr")} />
+          <link rel="alternate" hreflang="en" href={url("en")} />
+          <link rel="alternate" hreflang="x-default" href={url("tr")} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={url(locale)} />
+          <meta property="og:site_name" content={person.name} />
+          <meta property="og:locale" content={locale === "tr" ? "tr_TR" : "en_US"} />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:image" content={image} />
+          <meta property="og:image:width" content="1200" />
+          <meta property="og:image:height" content="630" />
+          <meta name="twitter:card" content="summary_large_image" />
+          <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+        </>
+      )
+    }
+  </head>
+  <body>
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="top">
+      <nav class="nav wrap" aria-label={t.nav}>
+        <a class="name" href={href(locale)} aria-label={t.home}>{person.name}</a>
+        <button class="menu-button" type="button" popovertarget="menu" aria-label={t.menu}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16"></path><path d="M4 16h16"></path></svg>
+        </button>
+        <div class="menu" id="menu" popover>
+          <a class="link" href={section(locale, "projects")} aria-current={inProjects ? "true" : undefined}>{t.projects}</a>
+          <a class="link" href={section(locale, "about")}>{t.about}</a>
+          <a class="link" href={section(locale, "stack")}>{t.stack}</a>
+          <a class="link lang" href={href(other, path)} lang={other} hreflang={other}>{t.otherLocale}</a>
+          <a class="btn primary" href={section(locale, "contact")}>{t.cta}</a>
+        </div>
+      </nav>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <footer class="foot wrap">
+      <span>© {new Date().getFullYear()} {person.name}</span>
+      <span class="links">
+        <a href={person.github}>GitHub</a>
+        <a href={person.linkedin}>LinkedIn</a>
+        {person.email && <a href={`mailto:${person.email}`}>{person.email}</a>}
+      </span>
+    </footer>
+    <script>
+      // Mobil menüde bir bağlantıya dokununca menü kapanır.
+      const menu = document.getElementById("menu");
+      menu?.addEventListener("click", (e) => {
+        if ((e.target as Element).closest("a") && menu.matches(":popover-open")) menu.hidePopover();
+      });
+    </script>
+  </body>
+</html>

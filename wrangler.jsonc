@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bariscilak-dev",
+  "compatibility_date": "2026-11-29",
+  // Worker kodu yok: yalnızca dist/ içindeki statik dosyalar sunulur.
+  "assets": {
+    "directory": "./dist",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+}

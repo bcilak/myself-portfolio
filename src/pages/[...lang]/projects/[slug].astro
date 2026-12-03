@@ -1,0 +1,49 @@
+---
+import Base from "../../../layouts/Base.astro";
+import { projects } from "../../../data/projects";
+import { href, locales, person, section, text } from "../../../data/site";
+
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    projects.map((project, i) => ({
+      params: { lang: locale === "tr" ? undefined : locale, slug: project.slug },
+      props: { locale, project, next: projects[(i + 1) % projects.length] },
+    })),
+  );
+}
+const { locale, project, next } = Astro.props;
+const t = text[locale];
+const p = project[locale];
+const parts = ["problem", "solution", "architecture", "challenges", "lessons"] as const;
+---
+
+<Base
+  locale={locale}
+  title={`${p.title} | ${person.name}`}
+  description={p.summary}
+  path={`/projects/${project.slug}`}
+>
+  <article class="wrap project">
+    <a class="more" href={section(locale, "projects")}>← {t.allProjects}</a>
+    <header class="intro">
+      <p class="label">// {project.year}</p>
+      <h1 class="h1">{p.title}</h1>
+      <p class="lead">{p.summary}</p>
+      <ul class="chips" aria-label={t.technologies}>
+        {project.technologies.map((item) => <li>{item}</li>)}
+      </ul>
+    </header>
+    {
+      parts.map((key) => (
+        <section class="part">
+          <h2 class="h3">{t[key]}</h2>
+          <p>{p[key]}</p>
+        </section>
+      ))
+    }
+    <a class="next" href={href(locale, `/projects/${next.slug}`)}>
+      <span class="label">// {t.next}</span>
+      <span class="h2">{next[locale].title} →</span>
+    </a>
+  </article>
+</Base>
